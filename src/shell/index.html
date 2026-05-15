@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Runway Studio Desktop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell-app">
+      <header class="topbar">
+        <div class="brand-card compact">
+          <div class="brand-kicker">Desktop Launcher</div>
+          <div class="brand-row">
+            <div>
+              <h1 id="shell-title">Runway Studio Desktop</h1>
+              <p id="shell-subtitle">多个画布站点，一个桌面控制台。</p>
+            </div>
+            <div class="topbar-metrics">
+              <div class="metric-chip">
+                <span class="metric-label">站点入口</span>
+                <strong id="preset-count">0</strong>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-label">已开窗口</span>
+                <strong id="workspace-count">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="launcher-panel panel">
+          <div class="section-head">
+            <span>1. 选择站点</span>
+            <span class="section-note">先打开一个工作窗口开始装配</span>
+          </div>
+          <div id="preset-list" class="preset-list"></div>
+        </section>
+
+        <section class="workspace-panel panel">
+          <div class="section-head">
+            <span>2. 管理窗口</span>
+            <span id="workspace-summary" class="section-note">还没有打开任何窗口</span>
+          </div>
+          <div id="workspace-list" class="workspace-list"></div>
+        </section>
+
+        <section class="status-panel panel">
+          <div class="section-head">
+            <span>3. 统一状态</span>
+            <span class="section-note">看当前系统在做什么</span>
+          </div>
+
+          <div class="flow-strip">
+            <div class="flow-step active">选站点</div>
+            <div class="flow-step active">开窗口</div>
+            <div class="flow-step">看状态</div>
+            <div class="flow-step">切换 / 关闭</div>
+            <div class="flow-step">收尾</div>
+          </div>
+
+          <div class="status-summary">
+            <div class="summary-card">
+              <span class="summary-label">系统说明</span>
+              <strong id="migration-state">保留原网站页面逻辑，把多窗口、队列和系统动作统一收进桌面软件。</strong>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">当前状态</span>
+              <strong id="status-overview">等待打开工作窗口</strong>
+            </div>
+          </div>
+
+          <details class="secondary-panel" open>
+            <summary>模块说明图</summary>
+            <div class="diagram-card">
+              <div class="diagram-node">
+                <strong>站点入口</strong>
+                <p>选择 Runway、ComfyUI、Luma 等画布站点。</p>
+              </div>
+              <div class="diagram-arrow">→</div>
+              <div class="diagram-node">
+                <strong>工作窗口</strong>
+                <p>每个站点单独开窗口，页面逻辑不变。</p>
+              </div>
+              <div class="diagram-arrow">→</div>
+              <div class="diagram-node">
+                <strong>统一状态</strong>
+                <p>在桌面壳里查看登录、队列和收尾动作。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="secondary-panel">
+            <summary>自动关机</summary>
+            <div class="system-action-card">
+              <div class="system-action-head">
+                <div>
+                  <strong>全部任务完成后自动关机</strong>
+                  <p>只在队列全部完成时触发，不影响手动多开窗口。</p>
+                </div>
+                <label class="switch">
+                  <input id="shutdown-on-complete" type="checkbox" />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="delay-control-row">
+                <label class="delay-label" for="shutdown-delay">关机延迟</label>
+                <div class="delay-input-wrap">
+                  <input id="shutdown-delay" class="delay-input" type="number" min="10" max="3600" step="10" value="60" />
+                  <span class="delay-unit">秒</span>
+                </div>
+              </div>
+
+              <div id="shutdown-status" class="system-action-status">自动关机未开启</div>
+              <button id="shutdown-cancel" class="btn cancel-btn" type="button" hidden>取消本次倒计时</button>
+            </div>
+          </details>
+
+          <details class="secondary-panel">
+            <summary>队列细节</summary>
+            <div id="queue-groups" class="queue-groups"></div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

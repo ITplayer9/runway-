@@ -1,0 +1,44 @@
+{
+  "name": "runway-studio-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop control center for Runway-like canvas automation workspaces.",
+  "author": "OpenAI Codex",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.codex.runwaystudiodesktop",
+    "productName": "Runway Studio Desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Runway Studio Desktop"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}
